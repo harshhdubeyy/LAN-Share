@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LAN Share – Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #534AB7;
+      --purple-light: #EEEDFE;
+      --purple-dark: #3C3489;
+      --bg: #F7F7F8;
+      --surface: #FFFFFF;
+      --border: rgba(0,0,0,0.08);
+      --border-md: rgba(0,0,0,0.12);
+      --text-primary: #1A1A1E;
+      --text-secondary: #5C5C6E;
+      --text-tertiary: #9898A8;
+      --success-bg: #EAF5EE;
+      --success-text: #1A6B3A;
+      --error-bg: #FCEAEA;
+      --error-text: #8B1A1A;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--purple);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+    .server-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 20px;
+    }
+    .pulse-dot {
+      width: 6px; height: 6px;
+      background: currentColor;
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    /* FLASH MESSAGES */
+    .flash-container {
+      max-width: 1100px;
+      margin: 16px auto 0;
+      padding: 0 40px;
+    }
+    .flash {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .flash.success { background: var(--success-bg); color: var(--success-text); }
+    .flash.error   { background: var(--error-bg);   color: var(--error-text); }
+
+    /* HERO */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 72px 40px 60px;
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .no-internet-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 44px;
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.5px;
+      margin-bottom: 18px;
+      color: var(--text-primary);
+    }
+    h1 span { color: var(--purple); }
+
+    .hero-subtitle {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 36px;
+      max-width: 440px;
+    }
+
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+    .btn-primary {
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.15s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--purple-dark); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-md);
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: border-color 0.15s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: rgba(0,0,0,0.24); }
+
+    .feature-pills { display: flex; gap: 16px; flex-wrap: wrap; }
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .pill-icon {
+      width: 28px; height: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* CARD */
+    .upload-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .qr-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .qr-box img { width: 140px; height: 140px; display: block; image-rendering: pixelated; }
+
+    .ip-label {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .ip-address {
+      font-family: 'DM Mono', monospace;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .copy-btn {
+      width: 100%;
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: background 0.15s;
+    }
+    .copy-btn:hover { background: var(--purple-dark); }
+
+    /* DROPZONE */
+    .dropzone {
+      border: 1.5px dashed var(--border-md);
+      border-radius: var(--radius-md);
+      padding: 28px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone.drag-over {
+      border-color: var(--purple);
+      background: var(--purple-light);
+    }
+    .dropzone-icon { margin-bottom: 10px; }
+    .dropzone-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .dropzone-text small { font-size: 12px; color: var(--text-tertiary); display: block; }
+    .select-btn {
+      background: transparent;
+      border: 1px solid var(--border-md);
+      padding: 6px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: border-color 0.15s;
+    }
+    .select-btn:hover { border-color: rgba(0,0,0,0.28); }
+
+    .file-count-tag {
+      display: none;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--purple);
+      font-weight: 500;
+    }
+
+    .upload-btn {
+      width: 100%;
+      background: var(--text-primary);
+      color: var(--surface);
+      border: none;
+      padding: 13px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: opacity 0.15s;
+    }
+    .upload-btn:hover { opacity: 0.85; }
+
+    /* DIVIDER */
+    .section-divider {
+      height: 1px;
+      background: var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* FEATURES SECTION */
+    .features-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 40px;
+    }
+    .features-header { margin-bottom: 32px; }
+    .features-header h2 {
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .features-header p { font-size: 15px; color: var(--text-secondary); }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+    .feat-card-icon {
+      width: 36px; height: 36px;
+      background: var(--bg);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .feat-card h3 {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .feat-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* TECH STACK */
+    .tech-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px 60px;
+    }
+    .tech-section h2 {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+    .tech-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tech-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 40px 24px; gap: 40px; }
+      .features-grid { grid-template-columns: 1fr; }
+      nav { padding: 0 24px; }
+      .features-section, .tech-section { padding-left: 24px; padding-right: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/">LAN Share</a>
+  <div class="nav-links">
+    <a href="/" class="active">Home</a>
+    <a href="/files">Files</a>
+    <div class="server-badge">
+      <span class="pulse-dot"></span>
+      Server active
+    </div>
+  </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<section class="hero">
+  <div>
+    <div class="no-internet-badge">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+        <path d="M8 1a7 7 0 100 14A7 7 0 008 1zM7 11V7h2v4H7zm0-6V3h2v2H7z" fill="currentColor"/>
+      </svg>
+      No internet required
+    </div>
+
+    <h1>Share files across<br>your <span>local network</span></h1>
+
+    <p class="hero-subtitle">
+      Scan a QR code from any device on the same WiFi.
+      Upload, download, and manage files instantly — no cables, no cloud.
+    </p>
+
+    <div class="cta-row">
+      <a href="#upload-card" class="btn-primary">Start sharing</a>
+      <a href="/files" class="btn-secondary">View files</a>
+    </div>
+
+    <div class="feature-pills">
+      <div class="pill">
+        <div class="pill-icon">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <rect x="1" y="1" width="6" height="6" rx="1" stroke="#5C5C6E" stroke-width="1.5"/>
+            <rect x="9" y="1" width="6" height="6" rx="1" stroke="#5C5C6E" stroke-width="1.5"/>
+            <rect x="1" y="9" width="6" height="6" rx="1" stroke="#5C5C6E" stroke-width="1.5"/>
+            <rect x="11" y="11" width="2" height="2" fill="#5C5C6E"/>
+          </svg>
+        </div>
+        QR connect
+      </div>
+      <div class="pill">
+        <div class="pill-icon">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1v9M5 7l3 3 3-3" stroke="#5C5C6E" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M2 12v2h12v-2" stroke="#5C5C6E" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        Drag & drop
+      </div>
+      <div class="pill">
+        <div class="pill-icon">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="6" stroke="#5C5C6E" stroke-width="1.5"/>
+            <path d="M6 8l2 2 3-3" stroke="#5C5C6E" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        Cross-device
+      </div>
+    </div>
+  </div>
+
+  <div class="upload-card" id="upload-card">
+    <div class="qr-box">
+      <img src="/static/qr.png" alt="QR Code to connect" />
+    </div>
+
+    <div class="ip-label">Local network address</div>
+    <div class="ip-address">{{ ip }}:{{ port }}</div>
+
+    <button class="copy-btn" onclick="copyLink()">Copy share link</button>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data" id="upload-form">
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('file-input').click()">
+        <div class="dropzone-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v13M8 12l4 4 4-4" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M4 18v1a2 2 0 002 2h12a2 2 0 002-2v-1" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="dropzone-text">
+          Drag & drop files here
+          <small>or</small>
+        </p>
+        <button type="button" class="select-btn" onclick="event.stopPropagation(); document.getElementById('file-input').click()">Select files</button>
+        <div class="file-count-tag" id="file-count"></div>
+      </div>
+      <input type="file" id="file-input" name="file" multiple style="display:none" onchange="updateFileCount(this)"/>
+      <button type="submit" class="upload-btn">Upload to server</button>
+    </form>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="features-section">
+  <div class="features-header">
+    <h2>Everything you need for local sharing</h2>
+    <p>Built for fast, simple file transfers across any device on your network.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-card-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="8" height="8" rx="1.5" stroke="#5C5C6E" stroke-width="1.5"/>
+          <rect x="13" y="3" width="8" height="8" rx="1.5" stroke="#5C5C6E" stroke-width="1.5"/>
+          <rect x="3" y="13" width="8" height="8" rx="1.5" stroke="#5C5C6E" stroke-width="1.5"/>
+          <rect x="15" y="15" width="4" height="4" rx="0.5" fill="#5C5C6E"/>
+        </svg>
+      </div>
+      <h3>QR code connect</h3>
+      <p>Scan once and you're in. Any device on the same WiFi connects instantly without typing a URL.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-card-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3v13M8 12l4 4 4-4" stroke="#5C5C6E" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M4 18v1a2 2 0 002 2h12a2 2 0 002-2v-1" stroke="#5C5C6E" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Multi-file upload</h3>
+      <p>Drag and drop multiple files at once. Supports any file type — images, documents, videos, archives.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-card-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="5" width="18" height="14" rx="2" stroke="#5C5C6E" stroke-width="1.5"/>
+          <path d="M3 9h18" stroke="#5C5C6E" stroke-width="1.5"/>
+          <path d="M7 13h3M7 16h5" stroke="#5C5C6E" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>File explorer</h3>
+      <p>Browse all shared files with image previews, sizes, and timestamps. Search by filename instantly.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="tech-section" style="padding-top: 40px;">
+  <h2>Tech stack</h2>
+  <div class="tech-row">
+    <span class="tech-badge">Python + Flask</span>
+    <span class="tech-badge">HTML + CSS</span>
+    <span class="tech-badge">Local file system</span>
+    <span class="tech-badge">LAN networking</span>
+    <span class="tech-badge">QR code generation</span>
+  </div>
+</section>
+
+<script>
+  function copyLink() {
+    const url = 'http://{{ ip }}:{{ port }}';
+    navigator.clipboard.writeText(url).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = orig, 2000);
+    });
+  }
+
+  function updateFileCount(input) {
+    const tag = document.getElementById('file-count');
+    if (input.files.length > 0) {
+      tag.style.display = 'block';
+      tag.textContent = input.files.length + ' file(s) selected';
+    } else {
+      tag.style.display = 'none';
+    }
+  }
+
+  const dz = document.getElementById('dropzone');
+  const fi = document.getElementById('file-input');
+
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+  dz.addEventListener('drop', e => {
+    e.preventDefault();
+    dz.classList.remove('drag-over');
+    const dt = new DataTransfer();
+    Array.from(e.dataTransfer.files).forEach(f => dt.items.add(f));
+    fi.files = dt.files;
+    updateFileCount(fi);
+  });
+</script>
+
+</body>
+</html>
